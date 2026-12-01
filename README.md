@@ -1,4 +1,4 @@
-# Nova Poshta API for PHP
+# Nova Poshta API Library for PHP
 
 PHP library for the [Nova Poshta](https://novaposhta.ua) API v2.0:
 cities, warehouses and postomats, streets, waybills (ТТН), print forms, tracking, sender counterparties.
