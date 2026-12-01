@@ -7,6 +7,7 @@ namespace Yu\NovaPoshtaApi\Test\Unit\Api;
 use Yu\NovaPoshtaApi\Api\CounterpartyApi;
 use Yu\NovaPoshtaApi\Enum\MarkingType;
 use Yu\NovaPoshtaApi\Exception\InvalidResponseException;
+use Yu\NovaPoshtaApi\Exception\TransportException;
 use Yu\NovaPoshtaApi\Model\ContactPerson;
 use Yu\NovaPoshtaApi\Model\Counterparty;
 use Yu\NovaPoshtaApi\Test\TestCase;
@@ -86,5 +87,53 @@ final class CounterpartyApiTest extends TestCase
 
         $this->expectException(InvalidResponseException::class);
         $this->api->getCounterpartyOptions('cp-ref');
+    }
+
+    public function testSaveRecipient(): void
+    {
+        $this->transport->addResponse(self::fixture('recipient_save'));
+        $recipient = $this->api->saveRecipient('Іван', 'Іваненко', '380500000000', 'Іванович');
+
+        $payload = $this->transport->getRequestPayload();
+        self::assertSame('Counterparty', $payload['modelName']);
+        self::assertSame('save', $payload['calledMethod']);
+        self::assertSame([
+            'FirstName' => 'Іван',
+            'MiddleName' => 'Іванович',
+            'LastName' => 'Іваненко',
+            'Phone' => '380500000000',
+            'CounterpartyType' => 'PrivatePerson',
+            'CounterpartyProperty' => 'Recipient',
+        ], $payload['methodProperties']);
+        self::assertSame('cccccccc-2222-3333-4444-555555555555', $recipient->Ref);
+        self::assertSame('dddddddd-2222-3333-4444-555555555555', $recipient->getContactPersonRef());
+    }
+
+    public function testSaveRecipientWithoutMiddleNameSendsEmptyString(): void
+    {
+        $this->transport->addResponse(self::fixture('recipient_save'));
+        $this->api->saveRecipient('Іван', 'Іваненко', '380500000000');
+
+        self::assertSame('', $this->lastProperties()['MiddleName']);
+    }
+
+    public function testSaveRecipientWithoutContactPersonIsInvalid(): void
+    {
+        $this->transport->addSuccess([['Ref' => 'cccccccc-2222-3333-4444-555555555555']]);
+
+        $this->expectException(InvalidResponseException::class);
+        $this->api->saveRecipient('Іван', 'Іваненко', '380500000000');
+    }
+
+    public function testSaveRecipientIsNeverRetried(): void
+    {
+        $this->transport->addFailure('Operation timed out')->addResponse(self::fixture('recipient_save'));
+
+        try {
+            $this->api->saveRecipient('Іван', 'Іваненко', '380500000000');
+            self::fail('TransportException expected');
+        } catch (TransportException) {
+            self::assertSame(1, $this->transport->getRequestCount());
+        }
     }
 }

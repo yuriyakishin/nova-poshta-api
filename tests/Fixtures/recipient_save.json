@@ -1,0 +1,39 @@
+{
+    "success": true,
+    "data": [
+        {
+            "Ref": "cccccccc-2222-3333-4444-555555555555",
+            "Description": "Іваненко Іван Іванович",
+            "FirstName": "Іван",
+            "MiddleName": "Іванович",
+            "LastName": "Іваненко",
+            "Counterparty": "",
+            "OwnershipForm": "",
+            "OwnershipFormDescription": "",
+            "EDRPOU": "",
+            "CounterpartyType": "PrivatePerson",
+            "ContactPerson": {
+                "success": true,
+                "data": [
+                    {
+                        "Ref": "dddddddd-2222-3333-4444-555555555555",
+                        "Description": "Іваненко Іван Іванович",
+                        "LastName": "Іваненко",
+                        "FirstName": "Іван",
+                        "MiddleName": "Іванович"
+                    }
+                ],
+                "errors": [],
+                "warnings": [],
+                "info": []
+            }
+        }
+    ],
+    "errors": [],
+    "warnings": [],
+    "info": [],
+    "messageCodes": [],
+    "errorCodes": [],
+    "warningCodes": [],
+    "infoCodes": []
+}

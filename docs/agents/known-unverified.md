@@ -27,6 +27,9 @@ consumer tolerant (nullable fields, `tryFrom`, no hard failure on unknown values
 - Tracking: an unknown number comes back as a row with `StatusCode` 3 and `Status` "Номер не знайдено" (not missing).
 - `getCities` and `getWarehouses` work with the model name `AddressGeneral` and `Limit = 500`: the full
   import above pages through both with these settings. Whether 500 is the fastest page size is not measured.
+- `InternetDocument.save` without a recipient counterparty (only `RecipientName` + `RecipientType` +
+  `RecipientsPhone` + `CityRecipient` + `RecipientAddress`) is rejected: "Recipient not selected;
+  ContactRecipient not selected". Save the recipient first (`saveRecipient()`), then pass its refs.
 - `getCities` with `Page` sent as a JSON number fails with "Page is invalid format"; the request encoder
   therefore sends every int/float as a string (`1` → `"1"`, `1.5` → `"1.5"`), as the NP documentation examples do.
 
@@ -34,8 +37,9 @@ consumer tolerant (nullable fields, `tryFrom`, no hard failure on unknown values
 
 | Topic | Assumption in the library / docs | How to check |
 |---|---|---|
-| Recipient without counterparty | `save()` accepts `RecipientName` + `RecipientType` + `RecipientsPhone` + `CityRecipient` + `RecipientAddress` without creating a recipient counterparty — for every service type (warehouse, postomat, doors) | test `save` + `delete` per service type |
-| Doors delivery fields | address fields for `*Doors` service types (street/house/flat names vs refs) are not wrapped or documented by the library | NP docs + test `save` |
+| Recipient save | `Counterparty.save` (model `Counterparty`) with `CounterpartyType: PrivatePerson`, `CounterpartyProperty: Recipient` answers with the counterparty and `ContactPerson.data[0].Ref`; names may have to be Cyrillic | one `saveRecipient()` call |
+| Door address save | `Address.save` (model `Address`) with `CounterpartyRef`, `StreetRef`, `BuildingNumber`, `Flat` answers with `Ref` | one `save()` call |
+| Doors waybill | for `*Doors` service types `RecipientAddress` is the `Ref` from `Address.save` of the recipient | test `save` + `delete` with courier delivery |
 | Counterparty paging | lists are paged by the API in pages of 100 (`CounterpartyApiInterface::PAGE_SIZE`), no `Limit` | sender with > 100 contacts |
 | `ContactPerson['Phones']` | format with several numbers (separator) unknown | contact with two phones |
 | `delete` answer | rows `[{"Ref": "…"}]` for each deleted waybill | test `save` + `delete` |

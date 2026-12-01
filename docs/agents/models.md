@@ -137,7 +137,7 @@ Used both as the `save()` request and as its result. Values may be enums, `\Date
 
 Request fields documented on the class (NP names): `PayerType`, `PaymentMethod`, `DateTime`, `CargoType`,
 `ServiceType`, `Weight`, `SeatsAmount`, `Description`, `Cost`, `CitySender`, `Sender`, `SenderAddress`,
-`ContactSender`, `SendersPhone`, `CityRecipient`, `RecipientAddress`, `RecipientName`, `RecipientType`,
+`ContactSender`, `SendersPhone`, `Recipient`, `ContactRecipient`, `CityRecipient`, `RecipientAddress`,
 `RecipientsPhone`, `OptionsSeat` (list of seats with `volumetricWidth`/`volumetricLength`/`volumetricHeight`/`weight`),
 `BackwardDeliveryData` (cash on delivery), `AfterpaymentOnGoodsCost` (payment control amount).
 Any other NP field can be set by name.

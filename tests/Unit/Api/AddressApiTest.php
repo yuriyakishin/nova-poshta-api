@@ -8,6 +8,7 @@ use Yu\NovaPoshtaApi\Api\AddressApi;
 use Yu\NovaPoshtaApi\Exception\InvalidResponseException;
 use Yu\NovaPoshtaApi\Exception\TransportException;
 use Yu\NovaPoshtaApi\Model\City;
+use Yu\NovaPoshtaApi\Model\CounterpartyAddress;
 use Yu\NovaPoshtaApi\Model\Street;
 use Yu\NovaPoshtaApi\Model\Warehouse;
 use Yu\NovaPoshtaApi\Test\TestCase;
@@ -178,5 +179,43 @@ final class AddressApiTest extends TestCase
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->api->getCities([], 0);
+    }
+
+    public function testSaveAddress(): void
+    {
+        $this->transport->addResponse(self::fixture('address_save'));
+        $address = $this->api->save('cccccccc-2222-3333-4444-555555555555', 'street-ref', '1', '2');
+
+        $payload = $this->transport->getRequestPayload();
+        self::assertSame('Address', $payload['modelName']);
+        self::assertSame('save', $payload['calledMethod']);
+        self::assertSame([
+            'CounterpartyRef' => 'cccccccc-2222-3333-4444-555555555555',
+            'StreetRef' => 'street-ref',
+            'BuildingNumber' => '1',
+            'Flat' => '2',
+        ], $payload['methodProperties']);
+        self::assertInstanceOf(CounterpartyAddress::class, $address);
+        self::assertSame('eeeeeeee-2222-3333-4444-555555555555', $address->Ref);
+    }
+
+    public function testSaveAddressWithoutRefIsInvalid(): void
+    {
+        $this->transport->addSuccess([]);
+
+        $this->expectException(InvalidResponseException::class);
+        $this->api->save('cp', 'street-ref', '1');
+    }
+
+    public function testSaveAddressIsNeverRetried(): void
+    {
+        $this->transport->addFailure('Operation timed out')->addResponse(self::fixture('address_save'));
+
+        try {
+            $this->api->save('cp', 'street-ref', '1');
+            self::fail('TransportException expected');
+        } catch (TransportException) {
+            self::assertSame(1, $this->transport->getRequestCount());
+        }
     }
 }

@@ -23,10 +23,10 @@ namespace Yu\NovaPoshtaApi\Model;
  * @property mixed $SenderAddress
  * @property mixed $ContactSender
  * @property mixed $SendersPhone
+ * @property mixed $Recipient        Ref from CounterpartyApi::saveRecipient()
+ * @property mixed $ContactRecipient Recipient::getContactPersonRef()
  * @property mixed $CityRecipient
- * @property mixed $RecipientAddress
- * @property mixed $RecipientName
- * @property mixed $RecipientType
+ * @property mixed $RecipientAddress point Ref, or Ref from AddressApi::save() for door delivery
  * @property mixed $RecipientsPhone
  * @property mixed $OptionsSeat           list of seats with volumetricWidth/Length/Height/weight
  * @property mixed $BackwardDeliveryData  cash on delivery

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Yu\NovaPoshtaApi\Model;
 
 /**
- * CounterpartyGeneral.getCounterpartyAddresses row.
+ * CounterpartyGeneral.getCounterpartyAddresses row; Address.save answers with Ref and Description.
  *
  * @property string|null $Ref
  * @property string|null $Description

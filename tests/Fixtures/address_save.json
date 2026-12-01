@@ -1,0 +1,16 @@
+{
+    "success": true,
+    "data": [
+        {
+            "Ref": "eeeeeeee-2222-3333-4444-555555555555",
+            "Description": "вул. Тестова 1 кв. 2"
+        }
+    ],
+    "errors": [],
+    "warnings": [],
+    "info": [],
+    "messageCodes": [],
+    "errorCodes": [],
+    "warningCodes": [],
+    "infoCodes": []
+}

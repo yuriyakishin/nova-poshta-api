@@ -9,11 +9,15 @@ use Yu\NovaPoshtaApi\Model\ContactPerson;
 use Yu\NovaPoshtaApi\Model\Counterparty;
 use Yu\NovaPoshtaApi\Model\CounterpartyAddress;
 use Yu\NovaPoshtaApi\Model\CounterpartyOptions;
+use Yu\NovaPoshtaApi\Model\Recipient;
 use Yu\NovaPoshtaApi\Page;
 
 final class CounterpartyApi extends AbstractApi implements CounterpartyApiInterface
 {
     public const MODEL = 'CounterpartyGeneral';
+    /** Model of the write call in the Nova Poshta documentation. */
+    public const SAVE_MODEL = 'Counterparty';
+    public const RECIPIENT_TYPE = 'PrivatePerson';
 
     /**
      * @inheritdoc
@@ -65,5 +69,31 @@ final class CounterpartyApi extends AbstractApi implements CounterpartyApiInterf
         }
 
         return new CounterpartyOptions($row);
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function saveRecipient(
+        string $firstName,
+        string $lastName,
+        string $phone,
+        ?string $middleName = null
+    ): Recipient {
+        $properties = [
+            'FirstName' => $firstName,
+            'MiddleName' => (string)$middleName,
+            'LastName' => $lastName,
+            'Phone' => $phone,
+            'CounterpartyType' => self::RECIPIENT_TYPE,
+            'CounterpartyProperty' => self::PROPERTY_RECIPIENT,
+        ];
+        $row = $this->client->call(self::SAVE_MODEL, 'save', $properties, false)->getFirstRow();
+        $recipient = $row === null ? null : new Recipient($row);
+        if ($recipient === null || $recipient->Ref === null || $recipient->getContactPersonRef() === null) {
+            throw new InvalidResponseException('Counterparty.save returned no recipient or contact person Ref');
+        }
+
+        return $recipient;
     }
 }

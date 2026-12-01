@@ -10,7 +10,8 @@ caching, scheduling and UI.
 1. **Never expose a print URL.** `printDocuments()` / `printMarkings()` build a GET URL that contains the
    API key (`.../apiKey/<key>`). Download the bytes on the server and serve the bytes; never put the URL in
    HTML, JSON, redirects, logs or exception messages.
-2. **`InternetDocument.save` and `delete` are never retried.** A retry after a timeout can create a
+2. **Write calls are never retried:** `InternetDocument.save`/`delete`, `Counterparty.save`
+   (`saveRecipient()`), `Address.save`. A retry after a timeout can create a
    duplicate waybill. Never wrap `save()` in your own retry loop either; on `TransportException` the waybill
    may or may not exist — check before creating again.
 3. **Never trust `info.totalCount`.** It is exposed (`Page::$totalCount`, `Response::getTotalCount()`) but

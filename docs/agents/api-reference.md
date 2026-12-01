@@ -142,6 +142,19 @@ foreach ($streets as $street) {
 }
 ```
 
+### `save(string $counterpartyRef, string $streetRef, string $buildingNumber, ?string $flat = null): CounterpartyAddress`
+
+- NP: `Address.save` (model name from the NP documentation, not yet confirmed live — see known-unverified.md).
+- Saves a door address of a counterparty; used for the recipient of courier delivery.
+- Sent exactly: `{CounterpartyRef, StreetRef, BuildingNumber, Flat}`; a missing flat is sent as `""`.
+- **Never retried** (write call). Throws `InvalidResponseException('Address.save returned no Ref')`.
+- The returned `Ref` is the waybill `RecipientAddress` for `*Doors` service types.
+
+```php
+$address = $np->address()->save($recipient->Ref, $streetRef, '12', '5');
+$recipientAddressRef = $address->Ref;
+```
+
 ## `InternetDocumentApiInterface` — `$np->internetDocument()`
 
 `modelName = "InternetDocument"`. Constants: `PRINT_FORMAT_PDF = 'pdf'`, `PRINT_FORMAT_HTML = 'html'`;
@@ -337,6 +350,21 @@ $addresses = $np->counterparty()->getCounterpartyAddresses($senderRef);
 $options = $np->counterparty()->getCounterpartyOptions($senderRef);
 $canPaymentControl = $options['CanAfterpaymentOnGoodsCost'] === true;
 $labelTypes = $options->getAllowedMarkingTypes();   // list<MarkingType>
+```
+
+### `saveRecipient(string $firstName, string $lastName, string $phone, ?string $middleName = null): Recipient`
+
+- NP: `Counterparty.save` (model name from the NP documentation, not yet confirmed live — see
+  known-unverified.md), sent `{FirstName, MiddleName, LastName, Phone, CounterpartyType: PrivatePerson,
+  CounterpartyProperty: Recipient}`; a missing middle name is sent as `""`.
+- **Never retried** (write call). Nova Poshta returns the existing recipient for the same person.
+- `Recipient::$Ref` → waybill `Recipient`; `Recipient::getContactPersonRef()` → waybill `ContactRecipient`.
+- Throws `InvalidResponseException` when the answer has no `Ref` or no contact person `Ref`.
+
+```php
+$recipient = $np->counterparty()->saveRecipient('Іван', 'Іваненко', '380500000000');
+$recipientRef = $recipient->Ref;
+$contactRecipientRef = $recipient->getContactPersonRef();
 ```
 
 ## `Page<T>`

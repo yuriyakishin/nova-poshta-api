@@ -6,6 +6,7 @@ namespace Yu\NovaPoshtaApi\Api;
 
 use Yu\NovaPoshtaApi\Exception\NovaPoshtaException;
 use Yu\NovaPoshtaApi\Model\City;
+use Yu\NovaPoshtaApi\Model\CounterpartyAddress;
 use Yu\NovaPoshtaApi\Model\Street;
 use Yu\NovaPoshtaApi\Model\Warehouse;
 use Yu\NovaPoshtaApi\Page;
@@ -71,4 +72,21 @@ interface AddressApiInterface
      * @throws NovaPoshtaException
      */
     public function getStreet(string $cityRef, string $findByString, int $page = 1, int $limit = 20): Page;
+
+    /**
+     * Saves a door address of a counterparty (a recipient for courier delivery). Never retried.
+     *
+     * @param string $counterpartyRef
+     * @param string $streetRef Ref from getStreet
+     * @param string $buildingNumber
+     * @param string|null $flat
+     * @return CounterpartyAddress Ref goes to RecipientAddress of a waybill
+     * @throws NovaPoshtaException
+     */
+    public function save(
+        string $counterpartyRef,
+        string $streetRef,
+        string $buildingNumber,
+        ?string $flat = null
+    ): CounterpartyAddress;
 }

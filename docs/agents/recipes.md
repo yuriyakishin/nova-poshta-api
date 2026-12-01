@@ -351,12 +351,13 @@ $document = new InternetDocument([
     'CitySender' => $senderCityRef,
     'SenderAddress' => $senderWarehouseRef,
 
-    // recipient without a pre-created counterparty (see known-unverified.md)
-    'RecipientType' => 'PrivatePerson',
-    'RecipientName' => 'Прізвище Ім\'я',
+    // recipient saved first: $recipient = $np->counterparty()->saveRecipient('Ім\'я', 'Прізвище', '380000000000');
+    // a name and phone alone are rejected: "Recipient not selected; ContactRecipient not selected"
+    'Recipient' => $recipient->Ref,
+    'ContactRecipient' => $recipient->getContactPersonRef(),
     'RecipientsPhone' => '380000000000',
     'CityRecipient' => $recipientCityRef,
-    'RecipientAddress' => $recipientWarehouseRef,
+    'RecipientAddress' => $recipientWarehouseRef,   // *Doors: Ref from $np->address()->save(...)
 
     // cash on delivery (classic COD, available to private-person contracts)
     'BackwardDeliveryData' => [

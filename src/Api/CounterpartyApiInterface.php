@@ -9,6 +9,7 @@ use Yu\NovaPoshtaApi\Model\ContactPerson;
 use Yu\NovaPoshtaApi\Model\Counterparty;
 use Yu\NovaPoshtaApi\Model\CounterpartyAddress;
 use Yu\NovaPoshtaApi\Model\CounterpartyOptions;
+use Yu\NovaPoshtaApi\Model\Recipient;
 use Yu\NovaPoshtaApi\Page;
 
 /**
@@ -17,6 +18,7 @@ use Yu\NovaPoshtaApi\Page;
 interface CounterpartyApiInterface
 {
     public const PROPERTY_SENDER = 'Sender';
+    public const PROPERTY_RECIPIENT = 'Recipient';
 
     /** The API pages these lists itself and takes no Limit. */
     public const PAGE_SIZE = 100;
@@ -58,4 +60,23 @@ interface CounterpartyApiInterface
      * @throws NovaPoshtaException
      */
     public function getCounterpartyOptions(string $counterpartyRef): CounterpartyOptions;
+
+    /**
+     * Saves a private-person recipient and its contact person. Never retried.
+     *
+     * Nova Poshta answers with the existing recipient when the same person was saved before.
+     *
+     * @param string $firstName
+     * @param string $lastName
+     * @param string $phone 380XXXXXXXXX
+     * @param string|null $middleName
+     * @return Recipient Ref and getContactPersonRef() go to Recipient and ContactRecipient of a waybill
+     * @throws NovaPoshtaException
+     */
+    public function saveRecipient(
+        string $firstName,
+        string $lastName,
+        string $phone,
+        ?string $middleName = null
+    ): Recipient;
 }

@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Yu\NovaPoshtaApi\Api;
 
+use Yu\NovaPoshtaApi\Exception\InvalidResponseException;
 use Yu\NovaPoshtaApi\Model\City;
+use Yu\NovaPoshtaApi\Model\CounterpartyAddress;
 use Yu\NovaPoshtaApi\Model\Street;
 use Yu\NovaPoshtaApi\Model\Warehouse;
 use Yu\NovaPoshtaApi\Page;
@@ -12,6 +14,8 @@ use Yu\NovaPoshtaApi\Page;
 final class AddressApi extends AbstractApi implements AddressApiInterface
 {
     public const MODEL = 'AddressGeneral';
+    /** Model of the write call in the Nova Poshta documentation. */
+    public const SAVE_MODEL = 'Address';
     public const MIN_STREET_QUERY_LENGTH = 2;
 
     /**
@@ -89,5 +93,27 @@ final class AddressApi extends AbstractApi implements AddressApiInterface
     private static function paged(array $properties, int $page, int $limit): array
     {
         return array_merge($properties, ['Page' => $page, 'Limit' => $limit]);
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function save(
+        string $counterpartyRef,
+        string $streetRef,
+        string $buildingNumber,
+        ?string $flat = null
+    ): CounterpartyAddress {
+        $row = $this->client->call(self::SAVE_MODEL, 'save', [
+            'CounterpartyRef' => $counterpartyRef,
+            'StreetRef' => $streetRef,
+            'BuildingNumber' => $buildingNumber,
+            'Flat' => (string)$flat,
+        ], false)->getFirstRow();
+        if ($row === null || !isset($row['Ref'])) {
+            throw new InvalidResponseException('Address.save returned no Ref');
+        }
+
+        return new CounterpartyAddress($row);
     }
 }
