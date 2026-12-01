@@ -1,0 +1,50 @@
+{
+    "name": "yu-dev/nova-poshta-api",
+    "description": "PHP library for the Nova Poshta API: cities, branches and parcel lockers, streets, waybills, label printing, tracking, counterparties",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["nova poshta", "novaposhta", "нова пошта", "shipping", "ukraine", "api client"],
+    "authors": [
+        {
+            "name": "Yuriy Akishin",
+            "email": "yuriy.akishin@gmail.com",
+            "homepage": "https://github.com/yuriyakishin"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/yuriyakishin/nova-poshta-api/issues",
+        "source": "https://github.com/yuriyakishin/nova-poshta-api"
+    },
+    "require": {
+        "php": ">=8.1",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "laminas/laminas-stdlib": "^3.11",
+        "psr/log": "^1.1 || ^2.0 || ^3.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5",
+        "phpstan/phpstan": "^1.11 || ^2.0",
+        "psr/http-client": "^1.0",
+        "nyholm/psr7": "^1.8"
+    },
+    "suggest": {
+        "psr/http-client": "To send requests through any PSR-18 client via Psr18Transport",
+        "psr/http-factory": "Required by Psr18Transport"
+    },
+    "autoload": {
+        "psr-4": {
+            "Yu\\NovaPoshtaApi\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Yu\\NovaPoshtaApi\\Test\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

@@ -1,0 +1,8 @@
+{
+    "success": false,
+    "data": [],
+    "errors": {"20000900746": "RecipientsPhone is invalid", "20000202018": "Weight is invalid"},
+    "warnings": [],
+    "info": [],
+    "errorCodes": ["20000900746", "20000202018"]
+}

@@ -1,0 +1,28 @@
+{
+    "success": true,
+    "data": [
+        {
+            "Description": "Приватна особа",
+            "Ref": "11111111-2222-3333-4444-555555555555",
+            "City": "00000000-0000-0000-0000-000000000000",
+            "Counterparty": "66666666-7777-8888-9999-000000000000",
+            "FirstName": "Приватна особа",
+            "LastName": "",
+            "MiddleName": "",
+            "CounterpartyFullName": "",
+            "OwnershipFormRef": "",
+            "OwnershipFormDescription": "",
+            "EDRPOU": "",
+            "CounterpartyType": "PrivatePerson",
+            "TrustedCounterpartyType": "",
+            "CityDescription": ""
+        }
+    ],
+    "errors": [],
+    "warnings": [],
+    "info": {"totalCount": 1},
+    "messageCodes": [],
+    "errorCodes": [],
+    "warningCodes": [],
+    "infoCodes": []
+}

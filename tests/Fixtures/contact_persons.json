@@ -1,0 +1,21 @@
+{
+    "success": true,
+    "data": [
+        {
+            "Description": "Іваненко Іван Іванович",
+            "Phones": "380500000000",
+            "Email": "",
+            "Ref": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+            "LastName": "Іваненко",
+            "FirstName": "Іван",
+            "MiddleName": "Іванович"
+        }
+    ],
+    "errors": [],
+    "warnings": [],
+    "info": {"totalCount": 2},
+    "messageCodes": [],
+    "errorCodes": [],
+    "warningCodes": [],
+    "infoCodes": []
+}

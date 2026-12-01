@@ -1,0 +1,11 @@
+{
+    "success": true,
+    "data": [{"AssessedCost": 500, "Cost": 85, "CostRedelivery": 0, "CostPack": 0}],
+    "errors": [],
+    "warnings": [],
+    "info": [],
+    "messageCodes": [],
+    "errorCodes": [],
+    "warningCodes": [],
+    "infoCodes": []
+}

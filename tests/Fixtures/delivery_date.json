@@ -1,0 +1,11 @@
+{
+    "success": true,
+    "data": [{"DeliveryDate": {"date": "2026-11-30 00:00:00.000000", "timezone_type": 3, "timezone": "Europe/Kyiv"}}],
+    "errors": [],
+    "warnings": [],
+    "info": [],
+    "messageCodes": [],
+    "errorCodes": [],
+    "warningCodes": [],
+    "infoCodes": []
+}

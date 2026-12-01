@@ -1,0 +1,14 @@
+{
+    "success": true,
+    "data": [
+        {"Description": "1-а Тестова ", "Ref": "a1905acd-e1f4-11e5-899e-005056887b8d", "StreetsTypeRef": "Street", "StreetsType": "вул."},
+        {"Description": "1-й Тестовий", "Ref": "a2905acd-e1f4-11e5-899e-005056887b8d", "StreetsTypeRef": "Lane", "StreetsType": "пров."}
+    ],
+    "errors": [],
+    "warnings": [],
+    "info": {"totalCount": 2},
+    "messageCodes": [],
+    "errorCodes": [],
+    "warningCodes": [],
+    "infoCodes": []
+}

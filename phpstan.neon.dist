@@ -1,0 +1,6 @@
+# tests/Unit stay out: they read undeclared fields on purpose (missing field => null)
+parameters:
+    level: 8
+    paths:
+        - src
+        - tests/StaticAnalysis

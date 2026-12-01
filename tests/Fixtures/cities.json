@@ -1,0 +1,38 @@
+{
+    "success": true,
+    "data": [
+        {
+            "Description": "Київ",
+            "DescriptionRu": "Киев",
+            "Ref": "8d5a980d-391c-11dd-90d9-001a92567626",
+            "Area": "71508131-9b87-11de-822f-000c2965ae0e",
+            "SettlementType": "563ced10-f210-11e3-8c4a-0050568002cf",
+            "IsBranch": "1",
+            "CityID": "4",
+            "SettlementTypeDescription": "місто",
+            "SettlementTypeDescriptionRu": "город",
+            "AreaDescription": "Київська",
+            "AreaDescriptionRu": "Киевская"
+        },
+        {
+            "Description": "Біла Церква ",
+            "DescriptionRu": "",
+            "Ref": "db5c88de-391c-11dd-90d9-001a92567626",
+            "Area": "00000000-0000-0000-0000-000000000000",
+            "SettlementType": "563ced10-f210-11e3-8c4a-0050568002cf",
+            "IsBranch": "0",
+            "CityID": "5",
+            "SettlementTypeDescription": "місто",
+            "SettlementTypeDescriptionRu": "город",
+            "AreaDescription": "Київська",
+            "AreaDescriptionRu": "Киевская"
+        }
+    ],
+    "errors": [],
+    "warnings": [],
+    "info": {"totalCount": 2},
+    "messageCodes": [],
+    "errorCodes": [],
+    "warningCodes": [],
+    "infoCodes": []
+}

@@ -1,0 +1,16 @@
+{
+    "success": true,
+    "data": [
+        {"Number": "20450000000001", "StatusCode": "9", "Status": "Відправлення отримано", "ActualDeliveryDate": "2026-11-29 12:00:00"},
+        {"Number": "20450000000002", "StatusCode": "7", "Status": "Прибув на відділення"},
+        {"Number": "20450000000003", "StatusCode": "3", "Status": "Номер не знайдено"},
+        {"Number": "20450000000004", "StatusCode": "999", "Status": "Новий невідомий статус"}
+    ],
+    "errors": [],
+    "warnings": [],
+    "info": [],
+    "messageCodes": [],
+    "errorCodes": [],
+    "warningCodes": [],
+    "infoCodes": []
+}
