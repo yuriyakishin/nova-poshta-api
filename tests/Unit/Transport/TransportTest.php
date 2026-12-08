@@ -19,6 +19,9 @@ use Yu\NovaPoshtaApi\Transport\UrlRedactor;
 
 final class TransportTest extends TestCase
 {
+    /** @var resource|null */
+    private $server = null;
+
     public function testPsr18Post(): void
     {
         $client = $this->psrClient(new Response(200, [], '{"success":true}'));
@@ -77,6 +80,32 @@ final class TransportTest extends TestCase
         }
     }
 
+    public function testCurlHandleWorksAfterError(): void
+    {
+        $transport = new CurlTransport(timeout: 2, connectTimeout: 1);
+
+        for ($i = 0; $i < 2; $i++) {
+            try {
+                $transport->post('http://127.0.0.1:1/', '{}');
+                self::fail('TransportException expected');
+            } catch (TransportException $e) {
+                self::assertStringStartsWith('cURL error 7:', $e->getMessage());
+            }
+        }
+    }
+
+    public function testCurlReusedHandleDropsPreviousOptions(): void
+    {
+        $url = $this->startEchoServer();
+        $transport = new CurlTransport(timeout: 5, connectTimeout: 2);
+
+        $post = json_decode($transport->post($url, '{"a":1}'), true, 512, JSON_THROW_ON_ERROR);
+        $get = json_decode($transport->get($url), true, 512, JSON_THROW_ON_ERROR);
+
+        self::assertSame(['method' => 'POST', 'body' => '{"a":1}', 'contentType' => 'application/json'], $post);
+        self::assertSame(['method' => 'GET', 'body' => '', 'contentType' => null], $get);
+    }
+
     public function testRedactor(): void
     {
         self::assertSame('/orders/1/apiKey/***', UrlRedactor::redact('/orders/1/apiKey/abc123'));
@@ -88,6 +117,51 @@ final class TransportTest extends TestCase
     {
         $this->expectException(\LogicException::class);
         (new FakeTransport())->post('u', '{}');
+    }
+
+    /**
+     * Start the PHP built-in server with the echo router; stopped when the test ends.
+     *
+     * @return string
+     */
+    private function startEchoServer(): string
+    {
+        $socket = stream_socket_server('tcp://127.0.0.1:0');
+        if ($socket === false) {
+            self::markTestSkipped('No free local port');
+        }
+        $address = stream_socket_get_name($socket, false);
+        fclose($socket);
+
+        $process = proc_open(
+            [PHP_BINARY, '-S', $address, dirname(__DIR__, 2) . '/Fixtures/server/echo.php'],
+            [1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']],
+            $pipes
+        );
+        if ($process === false) {
+            self::markTestSkipped('Cannot start the PHP built-in server');
+        }
+        $this->server = $process;
+
+        for ($i = 0; $i < 50; $i++) {
+            $probe = @fsockopen('127.0.0.1', (int)substr($address, strrpos($address, ':') + 1), $errno, $error, 0.1);
+            if ($probe !== false) {
+                fclose($probe);
+
+                return 'http://' . $address . '/';
+            }
+            usleep(100_000);
+        }
+        self::markTestSkipped('The PHP built-in server did not start');
+    }
+
+    protected function tearDown(): void
+    {
+        if ($this->server !== null) {
+            proc_terminate($this->server);
+            proc_close($this->server);
+            $this->server = null;
+        }
     }
 
     private function psrClient(ResponseInterface|\Throwable $result): ClientInterface

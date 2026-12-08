@@ -8,9 +8,14 @@ use Yu\NovaPoshtaApi\Exception\TransportException;
 
 /**
  * Default transport based on ext-curl.
+ *
+ * One cURL handle serves all requests of the instance, so calls in a row reuse the open connection
+ * instead of a new TLS handshake each time.
  */
 final class CurlTransport implements TransportInterface
 {
+    private ?\CurlHandle $handle = null;
+
     /**
      * @param float       $timeout        whole request, seconds
      * @param float       $connectTimeout seconds
@@ -60,10 +65,7 @@ final class CurlTransport implements TransportInterface
      */
     private function send(string $url, array $options): string
     {
-        $handle = curl_init();
-        if ($handle === false) {
-            throw new TransportException('Unable to initialize cURL');
-        }
+        $handle = $this->getHandle();
 
         $options += [
             CURLOPT_URL => $url,
@@ -100,5 +102,27 @@ final class CurlTransport implements TransportInterface
         }
 
         return $result;
+    }
+
+    /**
+     * The shared cURL handle, with the options of the previous request cleared.
+     *
+     * @return \CurlHandle
+     * @throws TransportException
+     */
+    private function getHandle(): \CurlHandle
+    {
+        if ($this->handle === null) {
+            $handle = curl_init();
+            if ($handle === false) {
+                throw new TransportException('Unable to initialize cURL');
+            }
+
+            return $this->handle = $handle;
+        }
+        // keeps the open connection and the DNS cache, drops the options of the previous request
+        curl_reset($this->handle);
+
+        return $this->handle;
     }
 }
